@@ -130,13 +130,18 @@ VITE_API_LOCAL = 'http://10.2.xxx.xxx:200xx'
 VITE_PROXY_PATH = '/api'
 ```
 
-对需要指向本地服务的微服务实例安装 `DevProxyPlugin`(`src/plugins/service/plugin/dev-proxy.ts`), 它会把实例的请求改写为经由本地代理路径访问, 并从当前登录令牌解出用户上下文以 `tokenValue` 头下发给本地服务:
+对需要指向本地服务的微服务实例安装 `DevProxyPlugin`（SDK 内置插件, 详见[本地服务开发代理](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.2.0/packages/service/docs/本地服务开发代理.md)）, 它会把实例的请求改写为经由本地代理路径访问, 并从当前登录令牌解出用户上下文以 `tokenValue` 头下发给本地服务:
 
 ```ts
-import { MicroService } from '@angelyeast/service'
-import { DevProxyPlugin } from '@/plugins/service/plugin/dev-proxy'
+import { MicroService, DevProxyPlugin } from '@angelyeast/service'
 
-const Gpm = new MicroService('gpm').use(DevProxyPlugin)
+const { VITE_API_LOCAL, VITE_PROXY_PATH, VITE_DEV_PORT } = import.meta.env
+const Gpm = new MicroService('gpm').use(DevProxyPlugin, {
+  baseURL:
+    VITE_API_LOCAL && VITE_PROXY_PATH && VITE_DEV_PORT
+      ? `http://localhost:${VITE_DEV_PORT}${VITE_PROXY_PATH}`
+      : undefined
+})
 ```
 
 > 三个环境变量(`VITE_API_LOCAL` / `VITE_PROXY_PATH` / `VITE_DEV_PORT`)任一未配置时插件不生效, 可安全随代码提交.

@@ -6,11 +6,11 @@ overrides:
   eslint-visitor-keys: ^4.0.0
 
 specifiers:
-  '@angelyeast/micro-frontend': ^5.1.7
-  '@angelyeast/model': ^5.1.7
-  '@angelyeast/repository': ^5.1.7
-  '@angelyeast/service': ^5.1.7
-  '@angelyeast/types': ^5.1.7
+  '@angelyeast/micro-frontend': ^5.2.0
+  '@angelyeast/model': ^5.2.0
+  '@angelyeast/repository': ^5.2.0
+  '@angelyeast/service': ^5.2.0
+  '@angelyeast/types': ^5.2.0
   '@eslint/js': ^9.14.0
   '@iconify/json': 2.2.270
   '@intlify/unplugin-vue-i18n': ~5.3.1
@@ -57,11 +57,11 @@ specifiers:
   vxe-table: ~4.19.17
 
 dependencies:
-  '@angelyeast/micro-frontend': 5.1.7_vue@3.5.38
-  '@angelyeast/model': 5.1.7_vue@3.5.38
-  '@angelyeast/repository': 5.1.7_vue@3.5.38
-  '@angelyeast/service': 5.1.7_vue@3.5.38
-  '@angelyeast/types': 5.1.7_vue@3.5.38
+  '@angelyeast/micro-frontend': 5.2.0_vue@3.5.38
+  '@angelyeast/model': 5.2.0_vue@3.5.38
+  '@angelyeast/repository': 5.2.0_vue@3.5.38
+  '@angelyeast/service': 5.2.0_vue@3.5.38
+  '@angelyeast/types': 5.2.0_vue@3.5.38
   '@vueuse/components': 11.2.0_vue@3.5.38
   '@vueuse/core': 11.2.0_vue@3.5.38
   '@vueuse/integrations': 11.2.0_73n44lnmyxuw7erirj3xj3inxa
@@ -119,13 +119,13 @@ packages:
       '@jridgewell/trace-mapping': 0.3.25
     dev: true
 
-  /@angelyeast/micro-frontend/5.1.7_vue@3.5.38:
-    resolution: {integrity: sha512-99aJ8ezQ08s/uGTyT1Z1hYNekPwoBaHU+2lwQfneQ5XI/3mvNm9VXL6I3hbS/7yuS5ggGXq7MgbRpmJQLithQA==}
+  /@angelyeast/micro-frontend/5.2.0_vue@3.5.38:
+    resolution: {integrity: sha512-rTklPukPsLBYWJirBvX9VYA+RJxYSVRbw6MK0D/N0o7lQFUw/rOXZU1CIniS5rEg0OkCmHheF4Tu4xA4A/E+vQ==}
     dependencies:
-      '@angelyeast/model': 5.1.7_vue@3.5.38
-      '@angelyeast/repository': 5.1.7_vue@3.5.38
-      '@angelyeast/service': 5.1.7_vue@3.5.38
-      '@angelyeast/types': 5.1.7_vue@3.5.38
+      '@angelyeast/model': 5.2.0_vue@3.5.38
+      '@angelyeast/repository': 5.2.0_vue@3.5.38
+      '@angelyeast/service': 5.2.0_vue@3.5.38
+      '@angelyeast/types': 5.2.0_vue@3.5.38
       dayjs: 1.11.21
       js-base64: 3.7.7
       jwt-decode: 4.0.0
@@ -139,23 +139,23 @@ packages:
       - vue
     dev: false
 
-  /@angelyeast/model/5.1.7_vue@3.5.38:
-    resolution: {integrity: sha512-DGFxqfaFgwxlLN9E/p/AACw2ByxovHF90jGxtrMwDFj3mMqFru9dhxaUjMemHRerETOZGBrA2OUaYJbJjtIniQ==}
+  /@angelyeast/model/5.2.0_vue@3.5.38:
+    resolution: {integrity: sha512-eUHmwWtziFuKkJFN4XqIHZ5p5sZV3Zyfo7i/HTDUSfy502oNF3o9Kdm+zTeEV9bCaYQRanrwEeuPiUBES2IzEA==}
     engines: {node: '>=16 <=20', pnpm: ^7}
     peerDependencies:
       vue: '>=3.*'
     dependencies:
-      '@angelyeast/types': 5.1.7_vue@3.5.38
+      '@angelyeast/types': 5.2.0_vue@3.5.38
       vue: 3.5.38_typescript@5.9.3
     dev: false
 
-  /@angelyeast/repository/5.1.7_vue@3.5.38:
-    resolution: {integrity: sha512-YDyStoXeG9JMwnNYCj/jK+HRr5FbsLc8bmqHf6TcKIVZJgrx3UehYrTyPuc3DnDWXFyn2SbCJNEvrljBShpb8Q==}
+  /@angelyeast/repository/5.2.0_vue@3.5.38:
+    resolution: {integrity: sha512-LWx+DvZs3k/+8fb0GvkP0oqCGhiEcu/HKoTlL21CQ9mUMOq7l94jPjsuCndJhwlHfNK0HNt/FjvKEoVp3U/3xg==}
     peerDependencies:
       vue: ^3.2.*
     dependencies:
-      '@angelyeast/model': 5.1.7_vue@3.5.38
-      '@angelyeast/types': 5.1.7_vue@3.5.38
+      '@angelyeast/model': 5.2.0_vue@3.5.38
+      '@angelyeast/types': 5.2.0_vue@3.5.38
       '@types/lodash-es': 4.17.12
       '@vueuse/core': 11.2.0_vue@3.5.38
       element-plus: 2.14.2_vue@3.5.38
@@ -168,13 +168,15 @@ packages:
       - '@vue/composition-api'
     dev: false
 
-  /@angelyeast/service/5.1.7_vue@3.5.38:
-    resolution: {integrity: sha512-F7gUUi+q25OTf3EAXkOs3JvlhGJbMzCq9S6LCSCKjuU3RXm6dzVfEalsQzvj+zGrK4PSiyrsVlgjXrefgow+7w==}
+  /@angelyeast/service/5.2.0_vue@3.5.38:
+    resolution: {integrity: sha512-f9Jsaz7Vn46m4qr0a7rp5tWFqds8js4DRgPU5A3O1evo269BXmmkGFEoeGWv+5G52KRAWK95Hk5Jcf2qa9mxNA==}
     engines: {node: '>=16 <=20', pnpm: ^7}
     dependencies:
-      '@angelyeast/model': 5.1.7_vue@3.5.38
-      '@angelyeast/types': 5.1.7_vue@3.5.38
+      '@angelyeast/model': 5.2.0_vue@3.5.38
+      '@angelyeast/types': 5.2.0_vue@3.5.38
       axios: 1.18.0
+      js-base64: 3.7.7
+      jwt-decode: 4.0.0
       lodash-es: 4.17.21
     transitivePeerDependencies:
       - debug
@@ -182,8 +184,8 @@ packages:
       - vue
     dev: false
 
-  /@angelyeast/types/5.1.7_vue@3.5.38:
-    resolution: {integrity: sha512-tAD6yI350tYuoMmZmJYwASfWg9xGOZnIEy33sv11L69Fiu4wMtCgiGH3uFGSG1hx9OxtHq8AaTkmpPooxz9UZA==}
+  /@angelyeast/types/5.2.0_vue@3.5.38:
+    resolution: {integrity: sha512-j/JrFPwDgYLRa9k4+h0XB/0ol2mExfrROPi2u29+B70FUxq1q7KSFWACn+6QbVCK5O6dVdq9mxr3kMCQBnHa5w==}
     peerDependencies:
       vue: '>=3.2.*'
     dependencies:
