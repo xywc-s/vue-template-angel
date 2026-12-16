@@ -10,6 +10,10 @@ Vue 3 + Vite 微前端子应用模板（**main 分支 · 单 token 模式**；st
 
 <strong style="color: red">由于服务器上的pnpm是v7版本, 而最新版本生成的lock文件与v7版本并不兼容, 如果提交最新版本生成的lock, 将导致服务端编译失败, 开发时请确保本地pnpm版本为7.\*</strong>
 
+# SDK 文档
+
+@angelyeast 系列包的行为文档唯一真源在 [SDK 仓库](http://10.20.12.64/yics/angelyeast-sdk)，随版本发布、随包安装下发：装完依赖后可在 `node_modules/@angelyeast/<包名>/docs/` 离线查阅（service：微服务请求实例/缓存插件/Token管理插件/响应管理插件/本地服务开发代理；micro-frontend：微前端管理工具/用户状态及鉴权管理）。本模板不保留文档拷贝，文中相关链接均指向 SDK 仓库对应版本的文档。
+
 # 开始
 
 <strong>请不要将配置发布到公共仓库</strong>
@@ -61,10 +65,6 @@ proxy: {
 ## 微前端应用
 
 微前端应用请参考 [微前端管理工具](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.2.2/packages/micro-frontend/docs/微前端管理工具.md)，了解微前端应用的配置和使用，包括微前端应用的上下文、路由管理、主子应用通信、全局多语言管理、主应用标签页管理等。
-
-# SDK 文档
-
-@angelyeast 系列包的行为文档唯一真源在 [SDK 仓库](http://10.20.12.64/yics/angelyeast-sdk)，随版本发布、随包安装下发：装完依赖后可在 `node_modules/@angelyeast/<包名>/docs/` 离线查阅（service：微服务请求实例/缓存插件/Token管理插件/响应管理插件/本地服务开发代理；micro-frontend：微前端管理工具/用户状态及鉴权管理）。本模板不保留文档拷贝，文中相关链接均指向 SDK 仓库对应版本的文档。
 
 # 路由
 
