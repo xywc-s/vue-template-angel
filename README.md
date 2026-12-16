@@ -12,7 +12,12 @@ Vue 3 + Vite 微前端子应用模板（**main 分支 · 单 token 模式**；st
 
 # SDK 文档
 
-@angelyeast 系列包的行为文档唯一真源在 [SDK 仓库](http://10.20.12.64/yics/angelyeast-sdk)，随版本发布、随包安装下发：装完依赖后可在 `node_modules/@angelyeast/<包名>/docs/` 离线查阅（service：微服务请求实例/缓存插件/Token管理插件/响应管理插件/本地服务开发代理；micro-frontend：微前端管理工具/用户状态及鉴权管理）。本模板不保留文档拷贝，文中相关链接均指向 SDK 仓库对应版本的文档。
+@angelyeast 系列包的行为文档唯一真源在 SDK 仓库，**随版本发布、随包安装下发**到 `node_modules/@angelyeast/<包名>/docs/`：
+
+- `@angelyeast/service`：微服务请求实例 / 缓存插件 / Token管理插件 / 响应管理插件 / 本地服务开发代理
+- `@angelyeast/micro-frontend`：微前端管理工具 / 用户状态及鉴权管理
+
+正文一律以该本地路径引用文档——装完依赖即可读，离线、CI、以及处理本项目的 Agent 都能直接读取文件，且本地拷贝永远与安装的版本一致。本模板不保留文档拷贝；需在线查看或修订文档时访问 [SDK 仓库](http://10.20.12.64/yics/angelyeast-sdk)（需内网与登录，不作为正文引用介质）。
 
 # 开始
 
@@ -60,11 +65,11 @@ proxy: {
 
 ## 独立应用
 
-独立应用请参考 [用户状态及鉴权管理](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.2.2/packages/micro-frontend/docs/用户状态及鉴权管理.md)，了解token管理机制、鉴权模式等。
+独立应用请参考 `node_modules/@angelyeast/micro-frontend/docs/用户状态及鉴权管理.md`，了解token管理机制、鉴权模式等。
 
 ## 微前端应用
 
-微前端应用请参考 [微前端管理工具](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.2.2/packages/micro-frontend/docs/微前端管理工具.md)，了解微前端应用的配置和使用，包括微前端应用的上下文、路由管理、主子应用通信、全局多语言管理、主应用标签页管理等。
+微前端应用请参考 `node_modules/@angelyeast/micro-frontend/docs/微前端管理工具.md`，了解微前端应用的配置和使用，包括微前端应用的上下文、路由管理、主子应用通信、全局多语言管理、主应用标签页管理等。
 
 # 路由
 
@@ -116,8 +121,8 @@ CIMS.Dictionary.findAll({ page: 1, rows: 100 })
 
 **服务说明**
 
-1. 所有统一微服务默认配置有[缓存插件](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.2.2/packages/service/docs/缓存插件.md)、[token管理插件](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.2.2/packages/service/docs/Token管理插件.md)、[响应管理插件](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.2.2/packages/service/docs/响应管理插件.md).
-2. 需要额外的微服务实例，是用`MicroService`类创建（基于 axios 实例的扩展，具备 axios 实例的所有能力，且按服务名单例）. 参考[微服务请求实例](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.2.2/packages/service/docs/微服务请求实例.md).
+1. 所有统一微服务默认配置有缓存插件、token管理插件、响应管理插件, 详见 `node_modules/@angelyeast/service/docs/` 下的 缓存插件.md / Token管理插件.md / 响应管理插件.md.
+2. 需要额外的微服务实例，是用`MicroService`类创建（基于 axios 实例的扩展，具备 axios 实例的所有能力，且按服务名单例）. 参考 `node_modules/@angelyeast/service/docs/微服务请求实例.md`.
 
 ```js
 import { MicroService } from '@angelyeast/service'
@@ -126,7 +131,7 @@ Material.get('/xxx')
 Material.post('/xxx')
 ```
 
-3. 需要为服务扩展能力, 可以通过`use`方法安装插件, 插件需实现`MicroServicePlugin`接口. 参考[微服务请求实例](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.2.2/packages/service/docs/微服务请求实例.md#插件系统).
+3. 需要为服务扩展能力, 可以通过`use`方法安装插件, 插件需实现`MicroServicePlugin`接口. 参考 `node_modules/@angelyeast/service/docs/微服务请求实例.md` 的「插件系统」一节.
 4. 临时测试新接口或使用模块未提供的接口, 可使用便利函数 `useGet` / `usePost` / `useRequest`.
 
 ```js
@@ -148,7 +153,7 @@ VITE_API_LOCAL = 'http://10.2.xxx.xxx:200xx'
 VITE_PROXY_PATH = '/api'
 ```
 
-对需要指向本地服务的微服务实例安装 `DevProxyPlugin`（SDK 内置插件, 详见[本地服务开发代理](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.2.2/packages/service/docs/本地服务开发代理.md)）, 它只把实例的 baseURL 重写到代理入口, 请求经由上面的 dev server 代理到达本地后端:
+对需要指向本地服务的微服务实例安装 `DevProxyPlugin`（SDK 内置插件, 详见 `node_modules/@angelyeast/service/docs/本地服务开发代理.md`）, 它只把实例的 baseURL 重写到代理入口, 请求经由上面的 dev server 代理到达本地后端:
 
 ```ts
 import { MicroService, DevProxyPlugin } from '@angelyeast/service'
