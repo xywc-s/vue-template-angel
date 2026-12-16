@@ -33,13 +33,13 @@
 
 ## 独立应用
 
-独立应用请参考 [用户状态及鉴权管理](http://10.20.12.64/yics/angelyeast-sdk/-/blob/v5.1.7/packages/micro-frontend/docs/用户状态及鉴权管理.md)，了解token管理机制、鉴权模式等。
+独立应用请参考 [用户状态及鉴权管理](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.1.7/packages/micro-frontend/docs/用户状态及鉴权管理.md)，了解token管理机制、鉴权模式等。
 
 > 当项目作为独立应用时, 可将 VITE_ROUTE_AUTO_PREFIX 设置为 false, 所有路由配置将保持不变.
 
 ## 微前端应用
 
-微前端应用请参考 [微前端管理工具](http://10.20.12.64/yics/angelyeast-sdk/-/blob/v5.1.7/packages/micro-frontend/docs/微前端管理工具.md)，了解微前端应用的配置和使用，包括微前端应用的上下文、路由管理、主子应用通信、全局多语言管理、主应用标签页管理等。
+微前端应用请参考 [微前端管理工具](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.1.7/packages/micro-frontend/docs/微前端管理工具.md)，了解微前端应用的配置和使用，包括微前端应用的上下文、路由管理、主子应用通信、全局多语言管理、主应用标签页管理等。
 
 # SDK 文档
 
@@ -64,10 +64,10 @@ CIMS.Dictionary.findAll({ page: 1, rows: 100 })
 
 **服务说明**
 
-1. 所有统一微服务默认配置有[缓存插件](http://10.20.12.64/yics/angelyeast-sdk/-/blob/v5.1.7/packages/service/docs/缓存插件.md)、[token管理插件](http://10.20.12.64/yics/angelyeast-sdk/-/blob/v5.1.7/packages/service/docs/Token管理插件.md)、[响应管理插件](http://10.20.12.64/yics/angelyeast-sdk/-/blob/v5.1.7/packages/service/docs/响应管理插件.md).
+1. 所有统一微服务默认配置有[缓存插件](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.1.7/packages/service/docs/缓存插件.md)、[token管理插件](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.1.7/packages/service/docs/Token管理插件.md)、[响应管理插件](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.1.7/packages/service/docs/响应管理插件.md).
 2. 项目独立的服务配置在 `src/api/service` 文件内。
-3. 需要额外的微服务实例，是用`MicroService`类创建. 参考[微服务请求实例](http://10.20.12.64/yics/angelyeast-sdk/-/blob/v5.1.7/packages/service/docs/微服务请求实例.md).
-4. 需要为服务扩展能力, 可以通过`use`方法安装插件, 插件需实现`MicroServicePlugin`接口. 参考[微服务请求实例](http://10.20.12.64/yics/angelyeast-sdk/-/blob/v5.1.7/packages/service/docs/微服务请求实例.md#插件系统).
+3. 需要额外的微服务实例，是用`MicroService`类创建. 参考[微服务请求实例](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.1.7/packages/service/docs/微服务请求实例.md).
+4. 需要为服务扩展能力, 可以通过`use`方法安装插件, 插件需实现`MicroServicePlugin`接口. 参考[微服务请求实例](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.1.7/packages/service/docs/微服务请求实例.md#插件系统).
 
 ## 本地服务开发代理
 
