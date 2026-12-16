@@ -8,7 +8,9 @@
 import { useNotify } from '@angelyeast/repository'
 
 definePage({
+  name: 'denied',
   meta: {
+    noCache: true,
     hidden: true,
     whiteList: true
   }

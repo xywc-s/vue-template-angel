@@ -13,6 +13,7 @@ definePage({
   name: 'NotFound',
   meta: {
     title: '404',
+    noCache: true,
     hidden: true,
     whiteList: true
   }

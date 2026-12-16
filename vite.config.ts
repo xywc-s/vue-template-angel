@@ -7,11 +7,12 @@ import StyleImport from './src/plugins/component/style-import'
 import Components from './src/plugins/component/unplugin-components'
 import Vue from './src/plugins/vue'
 import AutoImport from './src/plugins/auto-import'
+import { getProxy } from './src/utils/getProxy'
 
 // https://vitejs.dev/config/
 export default defineConfig((config) => {
   const { mode } = config
-  const env = loadEnv(mode, process.cwd())
+  const env = loadEnv(mode, process.cwd()) as ImportMetaEnv
 
   return {
     plugins: [
@@ -34,12 +35,12 @@ export default defineConfig((config) => {
     },
     base: './',
     server: {
-      port: env.VITE_DEV_PORT as unknown as number
+      port: Number(env.VITE_DEV_PORT),
+      proxy: getProxy(env)
     },
     css: {
       preprocessorOptions: {
         scss: {
-          additionalData: `@use "@/plugins/styles/element-plus/index.scss" as *;`,
           api: 'modern-compiler'
         }
       }

@@ -5,15 +5,16 @@ interface ImportMetaEnv {
 
   readonly VITE_APP_NAME: string
   readonly VITE_APP_PATH: string
-  readonly VITE_ROUTE_AUTO_PREFIX: boolean
+  readonly VITE_APP_TOKEN_KEY: string
 
   readonly VITE_MIDDLE_LOGIN_URL: string
   readonly VITE_WECHAT_APPID: string
-  readonly VITE_REMOTE_UI: string
 
   readonly VITE_API_MICRO: string
   readonly VITE_API_BFF: string
   readonly VITE_API_MOCK: string
+  readonly VITE_API_LOCAL: string
+  readonly VITE_PROXY_PATH: string
 
   readonly VITE_PREVIEW_URL: string
   readonly VITE_MINIO_PATH: string

@@ -3,8 +3,8 @@ export const useAppStore = defineStore('app', () => {
 
   const rewrite = ref<string>()
 
-  type LayoutType = 'FloatMenus' | 'Blank'
-  const layout = ref<LayoutType>('FloatMenus')
+  type LayoutType = 'SideMenus' | 'Blank'
+  const layout = ref<LayoutType>('SideMenus')
 
   const setLayout = (v: LayoutType) => {
     layout.value = v

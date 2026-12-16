@@ -20,8 +20,9 @@
   "explorer.fileNesting.enabled": true,
   "explorer.fileNesting.patterns": {
     ".env": ".env*, ",
-    "vite.config.*": "tsconfig*, jsconfig*, vitest.config.*, cypress.config.*, playwright.config.*, .eslint*, eslint*, .prettier*, prettier*, .madgerc, default.conf, dockerfile, .dockerignore",
-    "package.json": "package-lock.json, .npmrc , pnpm*, .yarnrc*, yarn*, .editorconfig, .gitignore, *.md"
+    "vite.config.*": "tsconfig*, jsconfig*, vitest.config.*, cypress.config.*, playwright.config.*, .eslint*, eslint*, .prettier*, prettier*, .madgerc, default.conf, dockerfile, .dockerignore, .gitignore",
+    "package.json": "package-lock.json, .npmrc , pnpm*, .yarnrc*, yarn*, .editorconfig",
+    "README.md": "*.md"
   },
 
   // 使用项目当前的ts版本, 开发统一, 工作区设置需要手动切换

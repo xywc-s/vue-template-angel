@@ -7,7 +7,7 @@ import VxeTableResolver from './vxe-table-resolver'
 
 export default () =>
   Components({
-    extensions: ['vue', 'ts'],
+    extensions: ['vue'],
     dts: './src/types/components.d.ts',
     deep: false,
     types: [

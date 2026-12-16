@@ -15,7 +15,7 @@ export default (env: ImportMetaEnv) =>
     routeBlockLang: 'yaml',
     importMode: (filepath) => (['/'].includes(filepath) ? 'sync' : 'async'),
     extendRoute(route) {
-      autoRenameRoutes(route, env)
+      // autoRenameRoutes(route, env)
       mergeDefaultMeta(route)
     }
   })

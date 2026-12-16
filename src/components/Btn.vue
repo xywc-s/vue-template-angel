@@ -6,6 +6,7 @@
   </VxeButton>
 </template>
 <script setup lang="ts">
+import { validParams } from '@angelyeast/repository'
 import { get, omit } from 'lodash-es'
 import { mergeProps } from 'vue'
 import type { VxeButtonProps } from 'vxe-pc-ui'
@@ -114,10 +115,10 @@ const ButtonPresets: Presets = {
   }
 }
 const props = defineProps<ButtonProps>()
-const _props = computed(() =>
-  mergeProps(
-    omit(props, 'preset') || {},
-    props.preset ? (get(ButtonPresets, props.preset) as unknown as any) : {}
-  )
-)
+const _props = computed(() => {
+  const { preset } = props
+  const _default = preset ? (get(ButtonPresets, preset) as unknown as any) : {}
+  const a = omit(props, 'preset') || {}
+  return mergeProps(_default, validParams(a))
+})
 </script>

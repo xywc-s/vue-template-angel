@@ -13,6 +13,7 @@ dist-ssr
 *.local
 
 # Editor directories and files
+.claude
 .idea
 .DS_Store
 *.suo

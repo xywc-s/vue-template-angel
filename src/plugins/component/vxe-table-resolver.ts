@@ -12,9 +12,8 @@ export default function VxeTableResolver(): ComponentResolver[] {
           const name = kebabCase(componentName.slice(3))
           if (tableComp.includes(name)) return null
           return {
-            // name: componentName,
-            name: 'default',
-            from: `vxe-pc-ui/es/${name}`,
+            name: componentName,
+            from: `vxe-pc-ui`,
             sideEffects: `vxe-pc-ui/es/${name}/style.css`
           }
         }

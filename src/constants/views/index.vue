@@ -16,6 +16,7 @@ definePage({
   name: 'index',
   meta: {
     title: '首页',
+    noCache: true,
     hidden: true,
     whiteList: true
   }

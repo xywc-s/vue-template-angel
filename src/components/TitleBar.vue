@@ -3,11 +3,11 @@
     <div class="gap-4px flex-shrink-0 flex">
       <slot>
         <div
-          class="title px-10px -ml-5px relative font-extrabold flex items-center"
+          class="title px-10px -ml-5px relative font-semibold flex items-center"
           @click="$emit('clickTitle')"
         >
           <i v-if="!!icon" :class="['icon', icon]"></i>
-          <span class="ml-6px">{{ title }}</span>
+          <span class="text-18px text-[#303133] ml-6px">{{ title }}</span>
         </div>
       </slot>
       <slot name="left"></slot>

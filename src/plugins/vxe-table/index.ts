@@ -1,4 +1,4 @@
-import { default as VxeUIPluginRenderElement } from '@vxe-ui/plugin-render-element'
+import VxeUIPluginRenderElement from '@vxe-ui/plugin-render-element'
 import '@vxe-ui/plugin-render-element/dist/style.css'
 import 'vxe-pc-ui/lib/style.css'
 import 'vxe-table/lib/style.css'
@@ -30,6 +30,7 @@ const useVxeTable: Plugin<VxeGlobalConfig[]> = {
     app.component('ElInput', ElInput)
     // ElementPlus渲染器
     VxeUI.use(VxeUIPluginRenderElement)
+
     VxeUI.component(VxePager)
     app.use(VXETable)
   }

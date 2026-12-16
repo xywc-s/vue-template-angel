@@ -5,6 +5,7 @@ import prettier from 'eslint-config-prettier'
 import { flatConfigs } from 'eslint-plugin-import'
 import promisePlugin from 'eslint-plugin-promise'
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
+
 export default ts.config(
   {
     name: 'app/files-to-lint',
@@ -26,6 +27,7 @@ export default ts.config(
       }
     },
     rules: {
+      'import/no-unresolved': ['error', { ignore: ['uno.css'] }],
       'import/order': [
         'error',
         {
@@ -47,7 +49,7 @@ export default ts.config(
 
   // promise
   promisePlugin.configs['flat/recommended'],
-  { rules: { 'promise/always-return': 'off' } },
+  { rules: { 'promise/always-return': 'off', 'promise/catch-or-return': 'off' } },
 
   // js
   js.configs.recommended,
@@ -104,11 +106,12 @@ export default ts.config(
       'no-undef': 'off', // ts有校验, 不需要此规则
       'no-dupe-class-members': 0, // ts有校验, 不需要此规则
       'no-redeclare': 'off', // 禁用eslint默认的禁止重复声明, 因为会误报ts的函数重载
+      'no-async-promise-executor': 'off', // 允许在promise内使用async,
       camelcase: 'off',
       // props 必须定义默认值
       'vue/require-default-prop': 'off',
       'vue/no-reserved-component-names': 'off',
-      // 组件名必须多个单词, 忽略 Button
+      // 组件名必须多个单词, 忽略 Btn
       'vue/multi-word-component-names': 'off'
     },
     languageOptions: { globals: { definePage: 'readonly' } }
