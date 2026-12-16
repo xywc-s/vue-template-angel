@@ -6,11 +6,11 @@ overrides:
   eslint-visitor-keys: ^4.0.0
 
 specifiers:
-  '@angelyeast/micro-frontend': ^4.0.0
-  '@angelyeast/model': ^4.0.0
-  '@angelyeast/repository': ^4.0.0
-  '@angelyeast/service': ^4.0.0
-  '@angelyeast/types': ^4.0.0
+  '@angelyeast/micro-frontend': ^5.1.5
+  '@angelyeast/model': ^5.1.5
+  '@angelyeast/repository': ^5.1.5
+  '@angelyeast/service': ^5.1.5
+  '@angelyeast/types': ^5.1.5
   '@eslint/js': ^9.14.0
   '@iconify/json': 2.2.270
   '@intlify/unplugin-vue-i18n': ~5.3.1
@@ -35,6 +35,7 @@ specifiers:
   eslint-plugin-vue: ^9.30.0
   import-sort-parser-typescript: ^6.0.0
   js-base64: ^3.7.7
+  jwt-decode: ^4.0.0
   lodash-es: 4.17.21
   pinia: ^2.2.6
   prettier: ^3.8.4
@@ -56,20 +57,21 @@ specifiers:
   vxe-table: ~4.19.17
 
 dependencies:
-  '@angelyeast/micro-frontend': 4.0.0_vue@3.5.38
-  '@angelyeast/model': 4.0.0_vue@3.5.38
-  '@angelyeast/repository': 4.0.0_vue@3.5.38
-  '@angelyeast/service': 4.0.0_vue@3.5.38
-  '@angelyeast/types': 4.0.0_vue@3.5.38
+  '@angelyeast/micro-frontend': 5.1.5_vue@3.5.38
+  '@angelyeast/model': 5.1.5_vue@3.5.38
+  '@angelyeast/repository': 5.1.5_vue@3.5.38
+  '@angelyeast/service': 5.1.5_vue@3.5.38
+  '@angelyeast/types': 5.1.5_vue@3.5.38
   '@vueuse/components': 11.2.0_vue@3.5.38
   '@vueuse/core': 11.2.0_vue@3.5.38
-  '@vueuse/integrations': 11.2.0_ztfog42cqjbdqfqnpsxtpm66hm
+  '@vueuse/integrations': 11.2.0_73n44lnmyxuw7erirj3xj3inxa
   '@vxe-ui/plugin-render-element': 4.0.7
   axios: 1.18.0
   change-case: 5.4.4
   dayjs: 1.11.13
   element-plus: 2.14.2_vue@3.5.38
   js-base64: 3.7.7
+  jwt-decode: 4.0.0
   lodash-es: 4.17.21
   pinia: 2.2.6_ihpcv6tthcfnp4v65hxfdmfqj4
   vue: 3.5.38_typescript@5.9.3
@@ -117,15 +119,16 @@ packages:
       '@jridgewell/trace-mapping': 0.3.25
     dev: true
 
-  /@angelyeast/micro-frontend/4.0.0_vue@3.5.38:
-    resolution: {integrity: sha512-l72e1Ed2553Fcg3xi6JVJjKkXzYGnBXZ8ljsUyr/90PgwkGcoF9V9j4IVnzSBnoOvwnc8HAEocvAuFqPs6oaXg==}
+  /@angelyeast/micro-frontend/5.1.5_vue@3.5.38:
+    resolution: {integrity: sha512-TyL42dvOgert2Me6QwIFSExt/dllhL3MdUrQhm5WRLK3kepzp10q/VK41aZZctL+ONdGophZpJQrTrQMLe6Xpg==}
     dependencies:
-      '@angelyeast/model': 4.0.0_vue@3.5.38
-      '@angelyeast/repository': 4.0.0_vue@3.5.38
-      '@angelyeast/service': 4.0.0_vue@3.5.38
-      '@angelyeast/types': 4.0.0_vue@3.5.38
-      dayjs: 1.11.13
+      '@angelyeast/model': 5.1.5_vue@3.5.38
+      '@angelyeast/repository': 5.1.5_vue@3.5.38
+      '@angelyeast/service': 5.1.5_vue@3.5.38
+      '@angelyeast/types': 5.1.5_vue@3.5.38
+      dayjs: 1.11.21
       js-base64: 3.7.7
+      jwt-decode: 4.0.0
       lodash-es: 4.17.21
       mitt: 3.0.1
       vue-demi: 0.14.10_vue@3.5.38
@@ -136,23 +139,23 @@ packages:
       - vue
     dev: false
 
-  /@angelyeast/model/4.0.0_vue@3.5.38:
-    resolution: {integrity: sha512-Oohi7tIXplQ4C3Fge/S6QyxeDiS4zKpFDjJQ/jtWLJRsjhUUv6n4rEuZbOLmrM/cX+L5P59jHAXngxDXilEAvw==}
+  /@angelyeast/model/5.1.5_vue@3.5.38:
+    resolution: {integrity: sha512-7BoI/ICKtmO+S/8OAQNKurhBwyn+MotGdmX+7wfRqPtu40dm+9f81v0nyUoHNYDrmNZOGkMVVNoo0gBoHSKaqA==}
     engines: {node: '>=16 <=20', pnpm: ^7}
     peerDependencies:
       vue: '>=3.*'
     dependencies:
-      '@angelyeast/types': 4.0.0_vue@3.5.38
+      '@angelyeast/types': 5.1.5_vue@3.5.38
       vue: 3.5.38_typescript@5.9.3
     dev: false
 
-  /@angelyeast/repository/4.0.0_vue@3.5.38:
-    resolution: {integrity: sha512-jsJ9KznFweaONthtaW88ORpemrLKcJqjIZZ36YscTKPPOFaMbUoPtLxorWGm7umE9yq2OjeU4FfydGBq6Kib2A==}
+  /@angelyeast/repository/5.1.5_vue@3.5.38:
+    resolution: {integrity: sha512-HAvSfMzODqG3M+mMVAqzr9W/enVLrzBQkLwMO+I1PvWkZGTsiOFBHGrzr3HtXk2BWdkhR1xsSAk1mW6nuESRAg==}
     peerDependencies:
       vue: ^3.2.*
     dependencies:
-      '@angelyeast/model': 4.0.0_vue@3.5.38
-      '@angelyeast/types': 4.0.0_vue@3.5.38
+      '@angelyeast/model': 5.1.5_vue@3.5.38
+      '@angelyeast/types': 5.1.5_vue@3.5.38
       '@types/lodash-es': 4.17.12
       '@vueuse/core': 11.2.0_vue@3.5.38
       element-plus: 2.14.2_vue@3.5.38
@@ -165,12 +168,12 @@ packages:
       - '@vue/composition-api'
     dev: false
 
-  /@angelyeast/service/4.0.0_vue@3.5.38:
-    resolution: {integrity: sha512-SJpXy3RSckuYk+GlzbzvNJtWiMvAFHwS0fPvi/Cu91WPjJ9f7jQW3TyeyIg/wWjoiNdog/gbFtQakZ69a+mr7A==}
+  /@angelyeast/service/5.1.5_vue@3.5.38:
+    resolution: {integrity: sha512-0WI7iarwz300nJSpqtDcFbnvZIn+S8DbpqnZGLjMHcBUwclqNWUTD8pKipc/Z43v4s9JuIFMze6ukqmpPtauuw==}
     engines: {node: '>=16 <=20', pnpm: ^7}
     dependencies:
-      '@angelyeast/model': 4.0.0_vue@3.5.38
-      '@angelyeast/types': 4.0.0_vue@3.5.38
+      '@angelyeast/model': 5.1.5_vue@3.5.38
+      '@angelyeast/types': 5.1.5_vue@3.5.38
       axios: 1.18.0
       lodash-es: 4.17.21
     transitivePeerDependencies:
@@ -179,8 +182,8 @@ packages:
       - vue
     dev: false
 
-  /@angelyeast/types/4.0.0_vue@3.5.38:
-    resolution: {integrity: sha512-stw8ERKSR+qvi47ZCfhaZXKAWB2hkVr18OvuF5as69HJ/0OXcYQ/8KvN+BqnJOCz5uEy8VO9fwvev6oudMULbg==}
+  /@angelyeast/types/5.1.5_vue@3.5.38:
+    resolution: {integrity: sha512-gC11qrLgDugfUTUrvOfeil5wSSRDrA5OOPMqTQwW+ndyRM4Dxa/U9FliaEOZPkZaxbBTWeftpru+1EZYFT3Enw==}
     peerDependencies:
       vue: '>=3.2.*'
     dependencies:
@@ -2253,7 +2256,7 @@ packages:
       vue: 3.5.38_typescript@5.9.3
     dev: false
 
-  /@vueuse/integrations/11.2.0_ztfog42cqjbdqfqnpsxtpm66hm:
+  /@vueuse/integrations/11.2.0_73n44lnmyxuw7erirj3xj3inxa:
     resolution: {integrity: sha512-zGXz3dsxNHKwiD9jPMvR3DAxQEOV6VWIEYTGVSB9PNpk4pTWR+pXrHz9gvXWcP2sTk3W2oqqS6KwWDdntUvNVA==}
     peerDependencies:
       async-validator: ^4
@@ -2298,6 +2301,7 @@ packages:
       '@vueuse/shared': 11.2.0_vue@3.5.38
       axios: 1.18.0
       change-case: 5.4.4
+      jwt-decode: 4.0.0
       vue-demi: 0.14.10_vue@3.5.38
     transitivePeerDependencies:
       - '@vue/composition-api'
@@ -4162,6 +4166,11 @@ packages:
     optionalDependencies:
       graceful-fs: 4.2.11
     dev: true
+
+  /jwt-decode/4.0.0:
+    resolution: {integrity: sha512-+KJGIyHgkGuIq3IEBNftfhW/LfWhXUIY6OmyVWjliu5KH1y0fw7VQ8YndE2O4qZdMSd9SqbnC8GOcZEy0Om7sA==}
+    engines: {node: '>=18'}
+    dev: false
 
   /keyv/4.5.4:
     resolution: {integrity: sha512-oxVHkHR/EJf2CNXnWxRLW6mg7JyCCUcG0DtEGmL2ctUo1PNTin1PUil+r/+4r5MpVgC/fn1kjsx7mjSujKqIpw==}

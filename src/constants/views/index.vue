@@ -5,9 +5,11 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
 import { decode, encode } from 'js-base64'
+import { jwtDecode } from 'jwt-decode'
 import { Auth, Open } from '@angelyeast/service'
 import { useNotify, isWorkWechat } from '@angelyeast/repository'
 import { useToken } from '@angelyeast/micro-frontend'
+import type { JWT } from '@angelyeast/model'
 import { useAppStore } from '@/stores/app'
 defineOptions({
   name: 'AppHome'
@@ -61,7 +63,7 @@ onBeforeMount(async () => {
     pass()
   } else if (token) {
     // 中台扫码登录回调拿到url上的token
-    const jwt = JSON.parse(decode(token.split('.')[1]))
+    const jwt = jwtDecode<JWT>(token)
     jwt.access_token = token
     await setJWT(jwt)
     pass()
