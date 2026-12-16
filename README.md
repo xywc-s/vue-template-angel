@@ -74,6 +74,10 @@ useAppStore().router.push({ name: 'app-user-detail' })
 
 > 当项目作为独立应用时, 可将 VITE_ROUTE_AUTO_PREFIX 设置为 false, 所有路由配置将保持不变.
 
+# SDK 文档
+
+@angelyeast 系列包的行为文档唯一真源在 [SDK 仓库](http://10.20.12.64/yics/angelyeast-sdk)，随版本发布、随包安装下发：装完依赖后可在 `node_modules/@angelyeast/<包名>/docs/` 离线查阅（service：微服务请求实例/缓存插件/Token管理插件/响应管理插件；micro-frontend：微前端管理工具/用户状态及鉴权管理）。本模板不保留文档拷贝。
+
 # 设置
 
 项目默认包含了 vscode 编辑器的相关设置, 例如推荐扩展、格式化配置等, 协同开发请尽可能保持一致性. (此为工作区设置, 仅作用于当前项目, 不影响全局设置和其他项目)
