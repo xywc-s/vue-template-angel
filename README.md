@@ -1,3 +1,7 @@
+# vue-template-angel
+
+Vue 3 + Vite 微前端子应用模板（**standalone 分支 · 多租户模式**；main 分支为单 token 模式）.
+
 # 安装
 
 > Node 版本 16+, 推荐使用[pnpm](https://pnpm.io/)包管理器进行依赖的安装管理. (默认使用 pnpm v7.\* 进行依赖树的管理 - pnpm-lock.yaml)
@@ -5,6 +9,15 @@
 `pnpm install` 或 `yarn install` 或 `npm install`
 
 <strong style="color: red">由于服务器上的pnpm是v7版本, 而最新版本生成的lock文件与v7版本并不兼容, 如果提交最新版本生成的lock, 将导致服务端编译失败, 开发时请确保本地pnpm版本为7.\*</strong>
+
+# SDK 文档
+
+@angelyeast 系列包的行为文档唯一真源在 SDK 仓库，**随版本发布、随包安装下发**到 `node_modules/@angelyeast/<包名>/docs/`：
+
+- `@angelyeast/service`：微服务请求实例 / 缓存插件 / Token管理插件 / 响应管理插件 / 本地服务开发代理
+- `@angelyeast/micro-frontend`：微前端管理工具 / 用户状态及鉴权管理
+
+正文一律以该本地路径引用文档——装完依赖即可读，离线、CI、以及处理本项目的 Agent 都能直接读取文件，且本地拷贝永远与安装的版本一致。本模板不保留文档拷贝；需在线查看或修订文档时访问 [SDK 仓库](http://10.20.12.64/yics/angelyeast-sdk)（需内网与登录，不作为正文引用介质）。
 
 # 开始
 
@@ -33,23 +46,17 @@
 
 ## 独立应用
 
-独立应用请参考 [用户状态及鉴权管理](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.1.7/packages/micro-frontend/docs/用户状态及鉴权管理.md)，了解token管理机制、鉴权模式等。
-
-> 当项目作为独立应用时, 可将 VITE_ROUTE_AUTO_PREFIX 设置为 false, 所有路由配置将保持不变.
+独立应用请参考 `node_modules/@angelyeast/micro-frontend/docs/用户状态及鉴权管理.md`，了解token管理机制、鉴权模式等。
 
 ## 微前端应用
 
-微前端应用请参考 [微前端管理工具](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.1.7/packages/micro-frontend/docs/微前端管理工具.md)，了解微前端应用的配置和使用，包括微前端应用的上下文、路由管理、主子应用通信、全局多语言管理、主应用标签页管理等。
+微前端应用请参考 `node_modules/@angelyeast/micro-frontend/docs/微前端管理工具.md`，了解微前端应用的配置和使用，包括微前端应用的上下文、路由管理、主子应用通信、全局多语言管理、主应用标签页管理等。
 
-# SDK 文档
-
-@angelyeast 系列包的行为文档唯一真源在 [SDK 仓库](http://10.20.12.64/yics/angelyeast-sdk)，随版本发布、随包安装下发：装完依赖后可在 `node_modules/@angelyeast/<包名>/docs/` 离线查阅（service：微服务请求实例/缓存插件/Token管理插件/响应管理插件；micro-frontend：微前端管理工具/用户状态及鉴权管理）。本模板不保留文档拷贝，文中相关链接均指向 SDK 仓库对应版本的文档。
+> 当项目作为独立应用时, 可将 VITE_ROUTE_AUTO_PREFIX 设置为 false, 所有路由配置将保持不变.
 
 # 设置
 
 项目默认包含了 vscode 编辑器的相关设置, 例如推荐扩展、格式化配置等, 协同开发请尽可能保持一致性. (此为工作区设置, 仅作用于当前项目, 不影响全局设置和其他项目)
-
-同时, 在项目根目录下还有settings.ts文件用于全局设置的配置管理, 若后续产生多个模块或方向的配置, 可将settings.ts扩展成settings目录.
 
 # API 服务
 
@@ -64,41 +71,39 @@ CIMS.Dictionary.findAll({ page: 1, rows: 100 })
 
 **服务说明**
 
-1. 所有统一微服务默认配置有[缓存插件](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.1.7/packages/service/docs/缓存插件.md)、[token管理插件](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.1.7/packages/service/docs/Token管理插件.md)、[响应管理插件](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.1.7/packages/service/docs/响应管理插件.md).
-2. 项目独立的服务配置在 `src/api/service` 文件内。
-3. 需要额外的微服务实例，是用`MicroService`类创建. 参考[微服务请求实例](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.1.7/packages/service/docs/微服务请求实例.md).
-4. 需要为服务扩展能力, 可以通过`use`方法安装插件, 插件需实现`MicroServicePlugin`接口. 参考[微服务请求实例](http://10.20.12.64/yics/angelyeast-sdk/blob/v5.1.7/packages/service/docs/微服务请求实例.md#插件系统).
+1. 所有统一微服务默认配置有缓存插件、token管理插件、响应管理插件, 详见 `node_modules/@angelyeast/service/docs/` 下的 缓存插件.md / Token管理插件.md / 响应管理插件.md.
+2. 项目自己的服务实例在 `src/plugins/service/request.ts` 创建（安装缓存、token、开发代理与错误通知插件）, 与 `src/api` 下的各业务接口模块聚合后经 `src/api/index.ts` 统一导出.
+3. 需要额外的微服务实例，是用`MicroService`类创建. 参考 `node_modules/@angelyeast/service/docs/微服务请求实例.md`.
+4. 需要为服务扩展能力, 可以通过`use`方法安装插件, 插件需实现`MicroServicePlugin`接口. 参考 `node_modules/@angelyeast/service/docs/微服务请求实例.md` 的「插件系统」一节.
 
 ## 本地服务开发代理
 
-将以下配置添加到各自的.local文件中, VITE_API_LOCAL 为本地服务的地址, VITE_PROXY_PATH 为代理路径.
-
-> 本地服务的地址需要根据实际情况进行配置, 以下为示例配置.
-> 代理路径随便写什么都可以, 例如 `/proxy`, `/api`, `/service` 等.
+联调本地后端时, 只需在 `.env.development.local` 中配置两个变量: `VITE_API_LOCAL`(本地后端服务地址 `ip:port`) 与 `VITE_PROXY_PATH`(代理路径). 开发服务器会把代理路径下的请求去掉前缀后转发到本地后端(`src/utils/getProxy.ts` 生成带 rewrite 的 dev server 代理):
 
 ```md
-# 本地开发环境的api地址和代理路径（在各自的.local文件中配置，不提交到git仓库）
-
-# VITE_API_LOCAL = 'http://10.2.xxx.xxx:200xx'
-
-# VITE_PROXY_PATH = '/proxy'
+# 本地开发环境的api地址和代理路径（在.local文件中配置，不提交到git仓库）
+VITE_API_LOCAL = 'http://10.2.xxx.xxx:200xx'
+VITE_PROXY_PATH = '/proxy'
 ```
+
+模板的全局服务实例已在 `src/plugins/service/request.ts` 中安装 `DevProxyPlugin`（三个环境变量任一未配置时自动停用, 可安全常驻）: 多租户令牌与默认令牌结构不一样, 本地后端无法直接识别, 因此实例配置了 `sources` 来源链, 由前端解出用户上下文按 `tokenValue` 头下发. 机制与配置详见 `node_modules/@angelyeast/service/docs/本地服务开发代理.md`.
 
 # 插件
 
 项目集成了众多适用于 vue3.x 的 vite 插件, 它们极大的扩展了 vue 的开发能力, 减少了人工配置的工作.
 插件相关配置统一存放在 `src/plugins` 文件夹下. 每个插件对应的配置文件内都有相关的文档链接, 可灵活查阅.
 
-- 路由(router/index)
-- 路由管理、自动生成(router/pages)
-- 路由布局管理(router/layouts)
+- 路由、路由守卫(router/index, router/beforeEach, router/afterEach)
+- 路由管理、自动生成(router/pages, 含布局分配)
 - 国际化(i18n/index)
 - 国际化辅助插件、模板代码块支持(i18n/vue-i18n)
 - html 模板自定义插件(create-html)
-- svg(svg)
 - 原子化 css、字体图标库(unocss)
-- 组件自动导入(unplugin-components)
-- 函数自动导入(auto-imports)
+- 组件自动导入(component/unplugin-components)
+- 组件按需样式导入(component/style-import)
+- vxe-table 组件解析器(component/vxe-table-resolver)
+- 函数自动导入(auto-import)
+- 微服务请求实例与服务插件(service/request, service/plugin)
 - 全局变量管理(global-properties, vue3.x 版本基本不再需要将某些能力挂载到全局, 保留此项仅为了去兼容部分没有适配 vue3.x 的插件和工具包)
 
 # 状态管理
@@ -111,7 +116,7 @@ CIMS.Dictionary.findAll({ page: 1, rows: 100 })
 
 例如，在用户列表的表格上有一个查看用户角色的列表，列表中每个用户的角色都可以点击查看具体的角色详情。此时可在 `src/pages/user/list.vue` 中引用 `src/pages/role/index.ts`中的`useRolePages`, 解构出跳转角色详情页面的函数, 直接在表格中使用.
 
-这样写的优势是，你再也不用在每个需要跳转的地方写 `useRouter.push({ name: 'app-role-detail' ,params: { id: role.id } })`等一大串代码，维护起来更加集中和统一。业务视图逻辑也更加清晰, 易于维护.
+这样写的优势是，你再也不用在每个需要跳转的地方写 `router.value.push({ name: 'app-role-detail', params: { id: role.id } })`等一大串代码，维护起来更加集中和统一。业务视图逻辑也更加清晰, 易于维护.
 
 ```ts
 // src/pages/user/list.vue
@@ -132,4 +137,4 @@ const { toRoleDetail } = useRolePages()
 
 - vue3 扩展(volar)对 VSCode 版本有要求, 如遇到格式化、代码提示等相关问题, 注意查看是否扩展和编辑器版本不匹配
 - 循环依赖的问题
-  当出现循环依赖时, 开发环境下更新视图组件会导致整个实例重新渲染挂载, 且有可能出现依赖项未初始化的错误提示, 此时可通过[madge](https://github.com/pahen/madge)工具检测循环依赖, 并进行相关逻辑处理.
+  当出现循环依赖时, 开发环境下更新视图组件会导致整个实例重新渲染挂载, 且有可能出现依赖项未初始化的错误提示, 此时可通过[madge](https://github.com/pahen/madge)工具检测循环依赖(`pnpm gcd`), 并进行相关逻辑处理.
