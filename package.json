@@ -1,7 +1,7 @@
 {
   "name": "vue-template-angel-standalone",
   "private": true,
-  "version": "5.1.1",
+  "version": "5.1.2",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,11 +11,11 @@
     "gcd": "madge --circular --image graph.svg src/main.ts"
   },
   "dependencies": {
-    "@angelyeast/micro-frontend": "^5.1.6",
-    "@angelyeast/model": "^5.1.6",
-    "@angelyeast/repository": "^5.1.6",
-    "@angelyeast/service": "^5.1.6",
-    "@angelyeast/types": "^5.1.6",
+    "@angelyeast/micro-frontend": "^5.1.7",
+    "@angelyeast/model": "^5.1.7",
+    "@angelyeast/repository": "^5.1.7",
+    "@angelyeast/service": "^5.1.7",
+    "@angelyeast/types": "^5.1.7",
     "@handsontable/vue3": "^15.2.0",
     "@vueuse/components": "^11.2.0",
     "@vueuse/core": "^11.2.0",
