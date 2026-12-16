@@ -15,6 +15,9 @@ interface ImportMetaEnv {
   readonly VITE_API_BFF: string
   readonly VITE_API_MOCK: string
 
+  readonly VITE_API_LOCAL: string
+  readonly VITE_PROXY_PATH: string
+
   readonly VITE_PREVIEW_URL: string
   readonly VITE_MINIO_PATH: string
 

@@ -7,6 +7,7 @@ import StyleImport from './src/plugins/component/style-import'
 import Components from './src/plugins/component/unplugin-components'
 import Vue from './src/plugins/vue'
 import AutoImport from './src/plugins/auto-import'
+import { getProxy } from './src/utils/getProxy'
 
 // https://vitejs.dev/config/
 export default defineConfig((config) => {
@@ -34,7 +35,8 @@ export default defineConfig((config) => {
     },
     base: './',
     server: {
-      port: env.VITE_DEV_PORT as unknown as number
+      port: env.VITE_DEV_PORT as unknown as number,
+      proxy: getProxy(env)
     },
     css: {
       preprocessorOptions: {

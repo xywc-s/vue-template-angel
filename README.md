@@ -120,6 +120,27 @@ useRequest({
 })
 ```
 
+## 本地服务开发代理
+
+联调本地后端时, 在 `.env.development.local` 中配置 `VITE_API_LOCAL`(本地服务地址) 与 `VITE_PROXY_PATH`(代理路径), 开发服务器会将该路径下的请求转发到本地服务(由 `src/utils/getProxy.ts` 生成 dev server 代理).
+
+```md
+# 本地开发环境的api地址和代理路径（在.local文件中配置，不提交到git仓库）
+VITE_API_LOCAL = 'http://10.2.xxx.xxx:200xx'
+VITE_PROXY_PATH = '/api'
+```
+
+对需要指向本地服务的微服务实例安装 `DevProxyPlugin`(`src/plugins/service/plugin/dev-proxy.ts`), 它会把实例的请求改写为经由本地代理路径访问, 并从当前登录令牌解出用户上下文以 `tokenValue` 头下发给本地服务:
+
+```ts
+import { MicroService } from '@angelyeast/service'
+import { DevProxyPlugin } from '@/plugins/service/plugin/dev-proxy'
+
+const Gpm = new MicroService('gpm').use(DevProxyPlugin)
+```
+
+> 三个环境变量(`VITE_API_LOCAL` / `VITE_PROXY_PATH` / `VITE_DEV_PORT`)任一未配置时插件不生效, 可安全随代码提交.
+
 # 插件
 
 项目集成了众多适用于 vue3.x 的 vite 插件, 它们极大的扩展了 vue 的开发能力, 减少了人工配置的工作.
